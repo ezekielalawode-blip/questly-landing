@@ -6,6 +6,9 @@ The landing page (`index.html`) saves every signup to your own Supabase database
 
 Vercel redeploys automatically on every push to `main`.
 
+## Launch switch
+When the app is live, add **`APP_URL`** (e.g. `https://questly-app.vercel.app`) under Vercel → Settings → Environment Variables for this project, then **Redeploy**. Every waitlist form becomes a **"Start free"** button pointing to `APP_URL/signup`, and "Early access" becomes "Open beta". Remove `APP_URL` and redeploy to switch back. The waitlist table keeps its data either way.
+
 ## What's in here
 
 | File | What it does |

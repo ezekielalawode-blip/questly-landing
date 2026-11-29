@@ -158,6 +158,9 @@ svg { display: block; }
 .consent { font-size: var(--t-micro); color: var(--ink-3); }
 .consent a { color: var(--ink-2); text-underline-offset: 2px; }
 .consent a:hover { color: var(--ink); }
+/* Launch switch: build.mjs adds class="launched" to <body> when APP_URL is set. */
+body:not(.launched) .launch-only, .launched .waitlist-only { display: none !important; }
+.launch-cta { display: flex; flex-wrap: wrap; gap: .6rem; }
 .trap { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
 .done {
@@ -544,7 +547,8 @@ footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
       <a href="#who">Who it's for</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-sm" href="#join">Join the waitlist <svg><use href="#i-arrow"/></svg></a>
+    <a class="btn btn-sm waitlist-only" href="#join">Join the waitlist <svg><use href="#i-arrow"/></svg></a>
+    <a class="btn btn-sm launch-only" href="__APP_URL__/signup">Start free <svg><use href="#i-arrow"/></svg></a>
   </div>
   <div class="progress" id="progress"></div>
 </header>
@@ -554,10 +558,16 @@ footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow"><i class="pip"></i>The AI research studio · Early access</span>
+      <span class="eyebrow"><i class="pip"></i>The AI research studio · <span class="waitlist-only">Early access</span><span class="launch-only">Open beta</span></span>
       <h1>From a vague idea to a <span class="hl">clear strategy.</span></h1>
       <p class="lead">Questly explains your topic, writes questions that get honest answers, analyses every reply, and checks what people already say online. You go from idea to strategy in one place.</p>
-      <div class="join-wrap">
+      <div class="launch-only">
+        <div class="launch-cta">
+          <a class="btn" href="__APP_URL__/signup">Start your first study free <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+      </div>
+      <div class="join-wrap waitlist-only">
         <form class="join" id="hero-form" novalidate>
           <label class="field" for="hero-email">
             <svg aria-hidden="true"><use href="#i-mail"/></svg>
@@ -568,11 +578,15 @@ footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
           <p class="form-error" hidden></p>
         </form>
       </div>
-      <div class="join-note">
+      <div class="join-note waitlist-only">
         <span><svg aria-hidden="true"><use href="#i-clock"/></svg>Invites go out in waves in 2027</span>
         <span><svg aria-hidden="true"><use href="#i-lock"/></svg>One email when your spot opens</span>
       </div>
-      <p class="consent">By joining, you agree to our <a href="/privacy">privacy policy</a>. Leave the list any time.</p>
+      <div class="join-note launch-only">
+        <span><svg aria-hidden="true"><use href="#i-check"/></svg>Free during the beta</span>
+        <span><svg aria-hidden="true"><use href="#i-lock"/></svg>No card needed</span>
+      </div>
+      <p class="consent waitlist-only">By joining, you agree to our <a href="/privacy">privacy policy</a>. Leave the list any time.</p>
     </div>
 
     <div class="hero-art" aria-hidden="true">
@@ -981,10 +995,12 @@ footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
   <div class="wrap">
     <div class="cta" data-reveal>
       <div class="cta-copy">
-        <span class="eyebrow"><i class="pip"></i>Early access</span>
+        <span class="eyebrow"><i class="pip"></i><span class="waitlist-only">Early access</span><span class="launch-only">Open beta</span></span>
         <h2>Ask better questions. Reach the answer sooner.</h2>
-        <p class="lead">Join the waitlist to get early access. Share your invite link to move up the list.</p>
-        <div class="join-wrap">
+        <p class="lead waitlist-only">Join the waitlist to get early access. Share your invite link to move up the list.</p>
+        <p class="lead launch-only">Questly is in open beta. Create a free account and run your first study today.</p>
+        <div class="launch-only"><a class="btn" href="__APP_URL__/signup">Start free <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="join-wrap waitlist-only">
           <form class="join" id="cta-form" novalidate>
             <label class="field" for="cta-email">
               <svg aria-hidden="true"><use href="#i-mail"/></svg>
@@ -1010,7 +1026,7 @@ footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
           <span><svg><use href="#i-check"/></svg>Shape the roadmap</span>
           <span><svg><use href="#i-check"/></svg>Leave the list any time</span>
         </div>
-        <p class="consent">By joining, you agree to our <a href="/privacy">privacy policy</a>.</p>
+        <p class="consent waitlist-only">By joining, you agree to our <a href="/privacy">privacy policy</a>.</p>
       </div>
       <svg class="plane" viewBox="0 0 260 180" aria-hidden="true">
         <path class="ink-stroke trail" d="M10 160 C60 160 60 100 110 112 S170 120 176 80" stroke-width="2"/>
@@ -1037,7 +1053,8 @@ footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
     <div class="faq" data-reveal>
       <details open>
         <summary>When can I start using Questly?<svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-        <p class="ans">Early access opens in waves in 2027. People who join first, and people who share their invite link, get in first. We'll email you once, when your spot is ready.</p>
+        <p class="ans waitlist-only">Early access opens in waves in 2027. People who join first, and people who share their invite link, get in first. We'll email you once, when your spot is ready.</p>
+        <p class="ans launch-only">Right now. Questly is in open beta: <a href="__APP_URL__/signup">create a free account</a> and run your first study today.</p>
       </details>
       <details>
         <summary>How much will it cost?<svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary>
