@@ -1,0 +1,1212 @@
+<title>Questly Waitlist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Questly is the AI research studio that takes you from a vague idea to a clear strategy. Join the waitlist.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Questly: from a vague idea to a clear strategy">
+<meta property="og:description" content="The AI research studio. Questly briefs you on your topic, drafts unbiased questions, analyses the answers and hears what people say online. Join the waitlist.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one calm reading column that opens into wide "studio" spreads: hero, sticky product walkthrough, listening radar, CTA. */
+:root {
+  --paper: #ffffff;
+  --paper-2: #f7f7f5;
+  --ink: #191918;
+  --ink-2: #5f5e5b;
+  --ink-3: #9b9a97;
+  --line: #e9e9e7;
+  --marker: #ffe16a;
+  --marker-hl: #ffe16a;
+  --fill-a: #fff3c4;
+  --fill-b: #dcebf7;
+  --fill-c: #f9e0e3;
+  --pos: #2f8a5b;
+  --neg: #c9423d;
+  --on-ink: #ffffff;
+  --shadow: 0 1px 2px rgba(25,25,24,.04), 0 12px 32px -12px rgba(25,25,24,.14);
+
+  --f-display: "Young Serif", Georgia, "Times New Roman", serif;
+  --f-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --t-hero: clamp(2.5rem, 5.6vw, 4.5rem);
+  --t-h2: clamp(1.9rem, 3.6vw, 2.9rem);
+  --t-h3: 1.25rem;
+  --t-lead: clamp(1.05rem, 1.4vw, 1.2rem);
+  --t-body: 1rem;
+  --t-small: .875rem;
+  --t-micro: .75rem;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #191919; --paper-2: #202020; --ink: #ededeb; --ink-2: #a3a29e; --ink-3: #6f6e6a;
+    --line: #2f2f2e; --marker: #e8c547; --marker-hl: rgba(232,197,71,.38);
+    --fill-a: #3d3520; --fill-b: #1f3142; --fill-c: #40262b; --pos: #5cc08a; --neg: #ec7a74;
+    --on-ink: #191919; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -16px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #191919; --paper-2: #202020; --ink: #ededeb; --ink-2: #a3a29e; --ink-3: #6f6e6a;
+  --line: #2f2f2e; --marker: #e8c547; --marker-hl: rgba(232,197,71,.38);
+  --fill-a: #3d3520; --fill-b: #1f3142; --fill-c: #40262b; --pos: #5cc08a; --neg: #ec7a74;
+  --on-ink: #191919; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -16px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--f-body); font-size: var(--t-body); line-height: 1.6;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
+h1, h2, h3, h4 { margin: 0; font-weight: 400; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+svg { display: block; }
+.wrap {
+  width: 100%; max-width: 1160px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.eyebrow {
+  font-family: var(--f-mono); font-size: var(--t-micro); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-2); display: inline-flex; align-items: center; gap: .5rem;
+}
+.eyebrow .pip { width: 6px; height: 6px; border-radius: 50%; background: var(--marker); box-shadow: 0 0 0 3px var(--fill-a); }
+.h2 { font-family: var(--f-display); font-size: var(--t-h2); line-height: 1.12; letter-spacing: -.01em; }
+.lead { font-size: var(--t-lead); color: var(--ink-2); max-width: 60ch; }
+.hl {
+  background-image: linear-gradient(var(--marker-hl), var(--marker-hl));
+  background-repeat: no-repeat; background-position: 0 88%; background-size: 100% 42%;
+  padding: 0 .08em; border-radius: 2px;
+}
+.ink-stroke { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid transparent; transition: border-color .3s;
+}
+.nav.scrolled { border-bottom-color: var(--line); }
+.nav-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; font-family: var(--f-display); font-size: 1.35rem; }
+.brand svg { width: 26px; height: 26px; }
+.nav-links { display: flex; gap: 1.75rem; font-size: var(--t-small); color: var(--ink-2); }
+.nav-links a { text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--ink); }
+.progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+.btn {
+  appearance: none; border: 0; cursor: pointer; font: 500 var(--t-small)/1 var(--f-body);
+  background: var(--ink); color: var(--on-ink); padding: .8rem 1.1rem; border-radius: 8px;
+  display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; white-space: nowrap;
+  transition: transform .2s var(--ease), box-shadow .2s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px -8px rgba(0,0,0,.45); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: .7; cursor: progress; transform: none; box-shadow: none; }
+.btn svg { width: 16px; height: 16px; transition: transform .2s var(--ease); }
+.btn:hover svg { transform: translateX(2px); }
+.btn-sm { padding: .6rem .9rem; }
+.btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: clamp(2.5rem, 6vw, 5rem) 2rem; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+.hero-copy { display: grid; gap: 1.5rem; min-width: 0; }
+.hero h1 { font-family: var(--f-display); font-size: var(--t-hero); line-height: 1.04; letter-spacing: -.02em; }
+.hero h1 .hl { background-size: 0% 42%; animation: sweep 1s .5s var(--ease) forwards; }
+@keyframes sweep { to { background-size: 100% 42%; } }
+.hero .lead { max-width: 52ch; }
+
+.join { display: flex; gap: .5rem; flex-wrap: wrap; max-width: 520px; }
+.field {
+  flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: .5rem;
+  border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 0 .85rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field:focus-within { border-color: var(--ink); box-shadow: 0 0 0 4px var(--fill-a); }
+.field svg { width: 18px; height: 18px; color: var(--ink-3); flex: none; }
+.field input, .field select {
+  appearance: none; border: 0; outline: 0; background: transparent; color: var(--ink);
+  font: 400 var(--t-body)/1 var(--f-body); padding: .8rem 0; width: 100%; min-width: 0;
+}
+.field input::placeholder { color: var(--ink-3); }
+.join .btn { flex: 0 0 auto; padding-inline: 1.2rem; }
+.join-note { font-size: var(--t-small); color: var(--ink-3); display: flex; gap: 1rem; flex-wrap: wrap; }
+.join-note span { display: inline-flex; align-items: center; gap: .35rem; }
+.join-note svg { width: 14px; height: 14px; }
+.form-error { color: var(--neg); font-size: var(--t-small); width: 100%; }
+
+.done {
+  max-width: 520px; border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem;
+  background: var(--paper); display: grid; gap: .75rem; box-shadow: var(--shadow);
+  animation: pop .5s var(--ease) both;
+}
+.done-top { display: flex; align-items: center; gap: .6rem; font-weight: 600; }
+.done-top svg { width: 22px; height: 22px; color: var(--pos); }
+.done p { color: var(--ink-2); font-size: var(--t-small); }
+.invite { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.invite code {
+  flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; font: 500 var(--t-small)/1.4 var(--f-mono);
+  background: var(--paper-2); border: 1px dashed var(--line); border-radius: 8px; padding: .6rem .75rem;
+  user-select: all;
+}
+.done small { color: var(--ink-3); font-size: var(--t-micro); }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+
+.hero-art { position: relative; min-width: 0; }
+.hero-art svg.scene { width: 100%; height: auto; max-width: 100%; color: var(--ink); overflow: visible; }
+.scene .lbl { font-family: var(--f-mono); font-size: 12px; fill: var(--ink-2); letter-spacing: .04em; }
+.scene .qmark { font-family: var(--f-display); font-size: 42px; fill: var(--ink); }
+.scene .obj { transform-box: fill-box; transform-origin: center; animation: popIn .7s var(--ease) both; }
+.scene .o1 { animation-delay: .25s; } .scene .o2 { animation-delay: .65s; } .scene .o3 { animation-delay: 1.05s; } .scene .o4 { animation-delay: 1.45s; }
+@keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(.85); } }
+.scene .draw { animation: drawLine 2s .2s var(--ease) both; }
+@keyframes drawLine { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.scene .bar { transform-box: fill-box; transform-origin: 50% 100%; animation: barUp .8s var(--ease) both; }
+.scene .bar:nth-of-type(1) { animation-delay: 1.25s; } .scene .bar:nth-of-type(2) { animation-delay: 1.35s; }
+.scene .bar:nth-of-type(3) { animation-delay: 1.45s; } .scene .bar:nth-of-type(4) { animation-delay: 1.55s; }
+@keyframes barUp { from { transform: scaleY(0); } }
+.scene .flag { transform-box: fill-box; transform-origin: 0% 50%; animation: wave 3s 2.2s ease-in-out infinite; }
+@keyframes wave { 0%,100% { transform: skewY(0); } 50% { transform: skewY(-6deg) scaleX(.94); } }
+.scene .spark { transform-box: fill-box; transform-origin: center; animation: twinkle 2.8s ease-in-out infinite; }
+.scene .spark:nth-of-type(2n) { animation-delay: 1.1s; }
+@keyframes twinkle { 0%,100% { opacity: .35; transform: scale(.8) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(45deg); } }
+.scene .rays { animation: glow 2.4s 1s ease-in-out infinite; }
+@keyframes glow { 50% { opacity: .3; } }
+
+.float-chip {
+  position: absolute; display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow);
+  padding: .4rem .75rem; font-size: var(--t-micro); font-weight: 500; animation: popIn .7s var(--ease) both, bob 6s ease-in-out infinite;
+}
+.float-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--pos); }
+.chip-1 { left: 2%; top: 4%; animation-delay: 1.8s, 2.5s; }
+.chip-2 { right: 0; bottom: 6%; animation-delay: 2.1s, 3.4s; }
+.chip-2 i { background: var(--marker); }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+
+/* Topic marquee */
+.marquee { margin-top: clamp(2.5rem, 5vw, 4rem); border-block: 1px solid var(--line); overflow: hidden; padding-block: .9rem; position: relative; }
+.marquee::before, .marquee::after { content: ""; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 1; pointer-events: none; }
+.marquee::before { left: 0; background: linear-gradient(90deg, var(--paper), transparent); }
+.marquee::after { right: 0; background: linear-gradient(-90deg, var(--paper), transparent); }
+.mq-track { display: flex; width: max-content; animation: slide 60s linear infinite; }
+.marquee:hover .mq-track { animation-play-state: paused; }
+.mq-group { display: flex; gap: 2.5rem; padding-right: 2.5rem; align-items: center; }
+.mq-group span { font-family: var(--f-display); font-size: 1.05rem; color: var(--ink-2); white-space: nowrap; display: inline-flex; align-items: center; gap: 2.5rem; }
+.mq-group span::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+.mq-label { font-family: var(--f-mono) !important; font-size: var(--t-micro) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--ink) !important; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- Sections ---------- */
+section { position: relative; }
+.sec { padding-block: clamp(4rem, 9vw, 7.5rem); }
+.sec-head { display: grid; gap: 1rem; max-width: 760px; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.sec-head.center { margin-inline: auto; text-align: center; justify-items: center; }
+.band { background: var(--paper-2); }
+
+/* Problem / bias */
+.bias-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem; align-items: center; }
+.qcard {
+  min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; background: var(--paper);
+  display: grid; gap: 1rem; position: relative;
+}
+.qcard.good { box-shadow: var(--shadow); }
+.qcard-tag { font-family: var(--f-mono); font-size: var(--t-micro); letter-spacing: .06em; text-transform: uppercase; display: inline-flex; gap: .45rem; align-items: center; color: var(--ink-2); }
+.qcard-tag i { width: 8px; height: 8px; border-radius: 50%; }
+.bad .qcard-tag i { background: var(--neg); } .good .qcard-tag i { background: var(--pos); }
+.qtext { font-family: var(--f-display); font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.3; position: relative; }
+.qtext .squig { position: relative; white-space: nowrap; }
+.qtext .squig svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 100%; height: 12px; color: var(--neg); overflow: visible; }
+.squig path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.notes { display: flex; flex-wrap: wrap; gap: .5rem; }
+.note { font-size: var(--t-micro); font-weight: 500; padding: .3rem .6rem; border-radius: 6px; background: var(--fill-c); color: var(--ink); }
+.good .note { background: var(--fill-b); }
+.bias-arrow { width: 90px; color: var(--ink-2); }
+.bias-arrow path { stroke-dasharray: 1; }
+.pending .squig path, .pending .bias-arrow path, .pending .check path { stroke-dashoffset: 1; }
+.in .squig path, .in .bias-arrow path, .in .check path { transition: stroke-dashoffset 1s var(--ease) .4s; stroke-dashoffset: 0; }
+.in .bias-arrow path { transition-delay: .9s; }
+.in .check path { transition-delay: 1.4s; }
+.check { position: absolute; top: 1.2rem; right: 1.2rem; width: 30px; height: 30px; color: var(--pos); }
+.check path { stroke-dasharray: 1; }
+.bias-foot { margin-top: 2rem; display: flex; justify-content: center; }
+.bias-foot p { font-size: var(--t-small); color: var(--ink-2); display: inline-flex; gap: .5rem; align-items: center; }
+.bias-foot svg { width: 18px; height: 18px; }
+
+/* ---------- How it works ---------- */
+.how-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); }
+.steps { position: relative; display: grid; padding-left: 2rem; }
+.rail { position: absolute; left: 6px; top: 12vh; bottom: 12vh; width: 2px; background: var(--line); border-radius: 2px; }
+.rail i { position: absolute; inset: 0 0 auto; height: var(--rail, 25%); background: var(--ink); border-radius: 2px; transition: height .6s var(--ease); }
+.step { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; gap: 1rem; transition: opacity .5s var(--ease); position: relative; }
+.step::before {
+  content: ""; position: absolute; left: calc(-2rem + 1px); top: 50%; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--paper); border: 2px solid var(--ink-3); transform: translateY(-50%); transition: all .4s var(--ease);
+}
+.step.on::before { border-color: var(--ink); background: var(--marker); }
+.step-num { font-family: var(--f-mono); font-size: var(--t-micro); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.step h3 { font-family: var(--f-display); font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.15; }
+.step p { color: var(--ink-2); max-width: 46ch; }
+.step ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; font-size: var(--t-small); }
+.step li { display: flex; gap: .55rem; align-items: flex-start; }
+.step li svg { width: 16px; height: 16px; flex: none; margin-top: .2rem; color: var(--ink); }
+.step-visual { display: none; }
+.stage-col { min-width: 0; }
+.stage {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 96px);
+  height: min(600px, calc(100vh - 130px)); display: grid; align-items: center;
+}
+.stage > .mk { grid-area: 1 / 1; opacity: 0; transform: translateY(18px) scale(.985); transition: opacity .55s var(--ease), transform .55s var(--ease); pointer-events: none; }
+.stage > .mk.on { opacity: 1; transform: none; pointer-events: auto; }
+.stage-cap { position: absolute; bottom: -2px; left: 0; font-family: var(--f-mono); font-size: var(--t-micro); color: var(--ink-3); }
+.stage-bg { grid-area: 1 / 1; align-self: stretch; border-radius: 20px; background: var(--paper-2); margin: 4% -4%; z-index: -1; }
+.stage-bg svg { width: 100%; height: 100%; color: var(--line); }
+
+/* Mock product windows */
+.mk {
+  min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+  overflow: hidden; font-size: var(--t-small);
+}
+.mk-bar { display: flex; align-items: center; gap: .45rem; padding: .7rem 1rem; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: var(--t-micro); }
+.mk-bar .sep { color: var(--ink-3); }
+.mk-bar b { color: var(--ink); font-weight: 500; }
+.mk-status { margin-left: auto; display: inline-flex; gap: .35rem; align-items: center; font-family: var(--f-mono); }
+.mk-status i { width: 6px; height: 6px; border-radius: 50%; background: var(--pos); }
+.mk-body { padding: 1.25rem 1.4rem 1.4rem; display: grid; gap: .85rem; }
+.mk-icon { width: 40px; height: 40px; color: var(--ink); }
+.mk-title { font-family: var(--f-display); font-size: 1.35rem; line-height: 1.2; }
+.mk-meta { font-family: var(--f-mono); font-size: var(--t-micro); color: var(--ink-3); margin-top: -.5rem; }
+.mk-h { font-size: var(--t-micro); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin-top: .25rem; }
+.mk-list { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; color: var(--ink); }
+.mk-list li::marker { color: var(--ink-3); }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip { font-size: var(--t-micro); padding: .3rem .6rem; border-radius: 6px; background: var(--fill-a); white-space: nowrap; }
+.chip.b { background: var(--fill-b); } .chip.c { background: var(--fill-c); }
+.chip.out { background: transparent; border: 1px solid var(--line); color: var(--ink-2); }
+.chip.out.sel { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+
+.qrow { display: grid; grid-template-columns: 22px 1fr; gap: .6rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 8px; }
+.qrow .n { font-family: var(--f-mono); font-size: var(--t-micro); color: var(--ink-3); padding-top: .1rem; }
+.qrow p { color: var(--ink); line-height: 1.45; }
+.qrow .chips { margin-top: .45rem; }
+.okline { display: flex; align-items: center; gap: .5rem; font-size: var(--t-micro); color: var(--ink-2); }
+.okline svg { width: 16px; height: 16px; color: var(--pos); }
+.share { display: flex; align-items: center; gap: .5rem; padding: .55rem .6rem .55rem .8rem; border-radius: 8px; background: var(--paper-2); font-family: var(--f-mono); font-size: var(--t-micro); }
+.share span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toggle { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--f-body); color: var(--ink-2); white-space: nowrap; }
+.toggle i { width: 26px; height: 15px; border-radius: 999px; background: var(--ink); position: relative; }
+.toggle i::after { content: ""; position: absolute; right: 2px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.stat { background: var(--paper-2); border-radius: 8px; padding: .6rem .75rem; }
+.stat b { display: block; font-family: var(--f-display); font-size: 1.25rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.stat span { font-size: var(--t-micro); color: var(--ink-2); }
+.senti { display: flex; height: 10px; border-radius: 999px; overflow: hidden; gap: 2px; }
+.senti i { display: block; transform-origin: 0 50%; }
+.senti .neg { background: var(--neg); } .senti .neu { background: var(--ink-3); } .senti .pos { background: var(--pos); }
+.senti-key { display: flex; gap: 1rem; font-size: var(--t-micro); color: var(--ink-2); flex-wrap: wrap; }
+.senti-key span { display: inline-flex; align-items: center; gap: .35rem; }
+.senti-key i { width: 8px; height: 8px; border-radius: 2px; }
+.post { border-left: 2px solid var(--line); padding: .15rem 0 .15rem .8rem; display: grid; gap: .2rem; }
+.post p { font-family: var(--f-display); font-size: .98rem; line-height: 1.4; }
+.post span { font-family: var(--f-mono); font-size: var(--t-micro); color: var(--ink-3); }
+
+.theme-row { display: grid; grid-template-columns: minmax(0, 9rem) 1fr 2.6rem; gap: .75rem; align-items: center; font-size: var(--t-micro); }
+.theme-row .track { height: 8px; background: var(--paper-2); border-radius: 999px; overflow: hidden; }
+.theme-row .track i { display: block; height: 100%; width: calc(var(--v) / 50 * 100%); background: var(--ink); border-radius: 999px; transform-origin: 0 50%; }
+.theme-row b { font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+.strategy { border-radius: 10px; background: var(--fill-a); padding: 1rem 1.1rem; display: grid; gap: .4rem; }
+.strategy .k { font-family: var(--f-mono); font-size: var(--t-micro); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+.strategy p { font-family: var(--f-display); font-size: 1.05rem; line-height: 1.35; }
+.strategy small { font-size: var(--t-micro); color: var(--ink-2); }
+
+/* mockup micro-animations, triggered by .play */
+.play .seq { animation: rise .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 110ms + 120ms); }
+.play .theme-row .track i, .play .senti i { animation: growX 1s var(--ease) both; animation-delay: calc(var(--i, 0) * 110ms + 300ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes growX { from { transform: scaleX(0); } }
+
+/* ---------- Listening ---------- */
+.listen-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.radar { width: 100%; max-width: 480px; margin-inline: auto; height: auto; color: var(--ink); overflow: visible; }
+.radar .ring { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 6; }
+.radar .ripple { fill: none; stroke: var(--ink-3); stroke-width: 1.2; transform-origin: 220px 220px; animation: ripple 3.6s ease-out infinite; opacity: 0; }
+.radar .ripple.r2 { animation-delay: 1.2s; } .radar .ripple.r3 { animation-delay: 2.4s; }
+@keyframes ripple { 0% { transform: scale(.25); opacity: .7; } 100% { transform: scale(1.05); opacity: 0; } }
+.radar .feed { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 3 7; animation: flow 1.4s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -20; } }
+.radar .node circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.radar .node text { font-family: var(--f-mono); font-size: 12px; fill: var(--ink-2); text-anchor: middle; }
+.radar .node .glyph { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.radar .node .gtext { font-family: var(--f-body); font-weight: 600; font-size: 14px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.radar .core { fill: var(--marker); stroke: var(--ink); stroke-width: 2; }
+.radar .node { transform-box: fill-box; transform-origin: center; animation: nodePing 4s ease-in-out infinite; }
+@keyframes nodePing { 0%, 85%, 100% { transform: scale(1); } 92% { transform: scale(1.12); } }
+.radar .topic { font-family: var(--f-display); font-size: 15px; fill: var(--ink); text-anchor: middle; }
+
+.listen-side { display: grid; gap: 1.25rem; min-width: 0; }
+.qbubble {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem;
+  display: grid; gap: .45rem; box-shadow: var(--shadow); max-width: 440px;
+}
+.qbubble:nth-child(2) { margin-left: clamp(0rem, 4vw, 3rem); }
+.qbubble:nth-child(3) { margin-left: clamp(0rem, 1.5vw, 1rem); }
+.qbubble p { font-family: var(--f-display); font-size: 1.05rem; line-height: 1.4; }
+.qbubble .src { display: flex; justify-content: space-between; gap: .5rem; font-family: var(--f-mono); font-size: var(--t-micro); color: var(--ink-3); }
+.mood { display: inline-flex; align-items: center; gap: .3rem; }
+.mood i { width: 7px; height: 7px; border-radius: 50%; }
+.ex-tag { font-family: var(--f-mono); font-size: var(--t-micro); color: var(--ink-3); letter-spacing: .04em; }
+
+.vs {
+  margin-top: clamp(3rem, 6vw, 5rem); background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+  padding: clamp(1.25rem, 3vw, 2.25rem); display: grid; gap: 1.5rem;
+}
+.vs-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.vs-head h3 { font-family: var(--f-display); font-size: 1.6rem; }
+.vs-head p { color: var(--ink-2); font-size: var(--t-small); margin-top: .25rem; }
+.legend { display: flex; gap: 1.25rem; font-size: var(--t-micro); color: var(--ink-2); flex-wrap: wrap; }
+.legend span { display: inline-flex; gap: .4rem; align-items: center; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; }
+.sw-s { background: var(--ink); } .sw-o { background: var(--marker); border: 1px solid var(--ink); }
+.vs-rows { display: grid; gap: 1.1rem; }
+.vs-row { display: grid; grid-template-columns: minmax(0, 13rem) 1fr; gap: 1rem; align-items: center; }
+.vs-label { font-size: var(--t-small); font-weight: 500; }
+.vs-row.gap .vs-label span { background-image: linear-gradient(var(--marker-hl), var(--marker-hl)); background-repeat: no-repeat; background-position: 0 90%; background-size: 100% 45%; }
+.vs-bars { display: grid; gap: .35rem; min-width: 0; }
+.vb { display: flex; align-items: center; gap: .6rem; font-size: var(--t-micro); font-variant-numeric: tabular-nums; }
+.vb i { height: 14px; border-radius: 3px; width: calc(var(--v) / 60 * 100%); transform-origin: 0 50%; }
+.vb.s i { background: var(--ink); }
+.vb.o i { background: var(--marker); border: 1px solid var(--ink); }
+.vb b { font-weight: 500; color: var(--ink-2); }
+.pending .vb i { transform: scaleX(0); }
+.in .vb i { transform: scaleX(1); transition: transform 1.1s var(--ease); }
+.in .vs-row:nth-child(2) .vb i { transition-delay: .12s; } .in .vs-row:nth-child(3) .vb i { transition-delay: .24s; } .in .vs-row:nth-child(4) .vb i { transition-delay: .36s; }
+.axis { display: grid; grid-template-columns: minmax(0, 13rem) 1fr; gap: 1rem; font-family: var(--f-mono); font-size: var(--t-micro); color: var(--ink-3); }
+.axis div { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: .35rem; }
+.callout { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; background: var(--fill-a); border-radius: 12px; padding: 1rem 1.1rem; }
+.callout svg { width: 28px; height: 28px; color: var(--ink); }
+.callout p { font-size: var(--t-small); }
+.callout b { font-weight: 600; }
+
+/* ---------- Audience ---------- */
+.who { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.who-card {
+  border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; display: grid; gap: .75rem; align-content: start;
+  background: var(--paper); transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.who-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.who-card svg { width: 64px; height: 64px; color: var(--ink); }
+.who-card h3 { font-family: var(--f-display); font-size: var(--t-h3); }
+.who-card p { color: var(--ink-2); font-size: var(--t-small); }
+.who-card .use { font-family: var(--f-mono); font-size: var(--t-micro); color: var(--ink-3); border-top: 1px dashed var(--line); padding-top: .75rem; margin-top: .25rem; }
+
+/* ---------- Compare ---------- */
+.compare { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--paper); }
+.cmp-row { display: grid; grid-template-columns: 1fr 1fr; }
+.cmp-row + .cmp-row { border-top: 1px solid var(--line); }
+.cmp-row > div { padding: 1rem 1.4rem; display: flex; gap: .7rem; align-items: flex-start; min-width: 0; font-size: var(--t-small); }
+.cmp-row > div + div { border-left: 1px solid var(--line); background: color-mix(in srgb, var(--fill-a) 45%, var(--paper)); }
+.cmp-row > div:first-child { color: var(--ink-2); }
+.cmp-row svg { width: 18px; height: 18px; flex: none; margin-top: .15rem; }
+.cmp-row > div:first-child svg { color: var(--ink-3); }
+.cmp-row > div + div svg { color: var(--pos); }
+.cmp-head > div { font-family: var(--f-mono); font-size: var(--t-micro) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2) !important; padding-block: .85rem !important; }
+.cmp-head > div + div { color: var(--ink) !important; }
+
+/* ---------- CTA ---------- */
+.cta {
+  position: relative; border-radius: 24px; background: var(--paper-2); border: 1px solid var(--line);
+  padding: clamp(2rem, 5vw, 4rem); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 2rem; align-items: center; overflow: hidden;
+}
+.cta h2 { font-family: var(--f-display); font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; }
+.cta-copy { display: grid; gap: 1.25rem; min-width: 0; }
+.cta .join { max-width: 560px; }
+.cta .field.role { flex: 0 1 190px; }
+.cta .field select { cursor: pointer; padding-right: 1rem; }
+.plane { width: 100%; max-width: 320px; justify-self: center; color: var(--ink); overflow: visible; }
+.plane .trail { stroke-dasharray: 5 7; }
+.plane .craft { animation: fly 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes fly { 50% { transform: translate(6px, -10px) rotate(-4deg); } }
+.perks { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: var(--t-small); color: var(--ink-2); }
+.perks span { display: inline-flex; gap: .4rem; align-items: center; }
+.perks svg { width: 16px; height: 16px; color: var(--ink); }
+
+/* ---------- FAQ ---------- */
+.faq { max-width: 780px; margin-inline: auto; display: grid; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.25rem .25rem; font-family: var(--f-display); font-size: 1.2rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .pm { width: 22px; height: 22px; flex: none; color: var(--ink-2); transition: transform .35s var(--ease); }
+.faq details[open] summary .pm { transform: rotate(45deg); }
+.faq .ans { padding: 0 .25rem 1.4rem; color: var(--ink-2); max-width: 64ch; }
+.faq details[open] .ans { animation: rise .45s var(--ease) both; }
+
+/* ---------- Footer ---------- */
+footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
+.foot { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; align-items: center; font-size: var(--t-small); color: var(--ink-2); }
+.foot nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.foot nav a { text-decoration: none; }
+.foot nav a:hover { color: var(--ink); }
+
+/* ---------- Reveal ---------- */
+[data-reveal].pending { opacity: 0; transform: translateY(28px); }
+[data-reveal].pending.in { opacity: 1; transform: none; transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .nav-links { display: none; }
+  .hero-grid, .listen-grid, .cta { grid-template-columns: 1fr; }
+  .hero-art { max-width: 560px; margin-inline: auto; width: 100%; }
+  .how-grid { grid-template-columns: 1fr; }
+  .stage-col { display: none; }
+  .steps { padding-left: 1.5rem; gap: 3.5rem; }
+  .rail { top: 0; bottom: 0; left: 4px; }
+  .step { min-height: 0; }
+  .step::before { top: .35rem; left: calc(-1.5rem - 1px); transform: none; border-color: var(--ink); background: var(--marker); }
+  .step-visual { display: block; margin-top: .75rem; }
+  .who { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bias-grid { grid-template-columns: 1fr; }
+  .bias-arrow { transform: rotate(90deg); margin: -.5rem auto; width: 70px; }
+  .plane { max-width: 240px; order: -1; justify-self: start; }
+}
+@media (max-width: 600px) {
+  .who { grid-template-columns: 1fr; }
+  .vs-row, .axis { grid-template-columns: 1fr; gap: .4rem; }
+  .axis > span { display: none; }
+  .cmp-row > div { padding: .85rem .9rem; }
+  .theme-row { grid-template-columns: minmax(0, 6.5rem) 1fr 2.4rem; }
+  .float-chip { display: none; }
+  .qbubble:nth-child(n) { margin-left: 0; }
+  .join .btn { width: 100%; justify-content: center; }
+  .cta .field.role { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero h1 .hl { background-size: 100% 42%; }
+  [data-reveal].pending { opacity: 1; transform: none; }
+  .pending .vb i { transform: none; }
+  .pending .squig path, .pending .bias-arrow path, .pending .check path { stroke-dashoffset: 0; }
+}
+</style>
+
+<!-- Inline icon sprites -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="logo" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="14" cy="14" r="8.5"/><path d="M20.5 20.5 27 27"/></g><circle cx="14" cy="14" r="3" fill="var(--marker)" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Questly home"><svg><use href="#logo"/></svg>Questly</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#listening">Social listening</a>
+      <a href="#who">Who it's for</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" href="#join">Join the waitlist <svg><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i class="pip"></i>The AI research studio · Early access</span>
+      <h1>From a vague idea to a <span class="hl">clear strategy.</span></h1>
+      <p class="lead">Questly explains your topic, writes questions that get honest answers, analyses every reply, and checks what people already say online. You go from idea to strategy in one place.</p>
+      <div class="join-wrap">
+        <form class="join" id="hero-form" novalidate>
+          <label class="field" for="hero-email">
+            <svg aria-hidden="true"><use href="#i-mail"/></svg>
+            <input id="hero-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="Email address" required>
+          </label>
+          <button class="btn" type="submit">Join the waitlist <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="form-error" hidden></p>
+        </form>
+      </div>
+      <div class="join-note">
+        <span><svg aria-hidden="true"><use href="#i-clock"/></svg>Invites go out in waves in 2027</span>
+        <span><svg aria-hidden="true"><use href="#i-lock"/></svg>One email when your spot opens</span>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg class="scene" viewBox="0 0 560 420" role="img">
+        <defs>
+          <mask id="pathMask"><path class="draw" d="M104 262 C150 262 160 210 196 200 S300 300 330 280 S430 200 462 150" fill="none" stroke="#fff" stroke-width="10" pathLength="1" stroke-dasharray="1"/></mask>
+        </defs>
+        <!-- journey line -->
+        <path d="M104 262 C150 262 160 210 196 200 S300 300 330 280 S430 200 462 150" class="ink-stroke" stroke-dasharray="2 9" stroke-width="2.4" mask="url(#pathMask)"/>
+
+        <!-- sparkles -->
+        <g class="ink-stroke" stroke-width="1.8">
+          <path class="spark" d="M150 96v14M143 103h14"/>
+          <path class="spark" d="M310 70v12M304 76h12"/>
+          <path class="spark" d="M528 250v14M521 257h14"/>
+          <path class="spark" d="M34 160v12M28 166h12"/>
+        </g>
+
+        <!-- 1 idea: lightbulb -->
+        <g class="obj o1">
+          <g transform="translate(78 268)">
+            <g class="rays ink-stroke" stroke-width="2"><path d="M0 -52v-12M-38 -36l-9 -9M38 -36l9 -9M-52 -6h-12M52 -6h12"/></g>
+            <path d="M-14 26 C-26 18 -32 6 -32 -6 C-32 -24 -18 -38 0 -38 C18 -38 32 -24 32 -6 C32 6 26 18 14 26 L14 36 L-14 36 Z" fill="var(--fill-a)" class="ink-stroke" style="fill:var(--fill-a)"/>
+            <path class="ink-stroke" d="M-8 22 V6 C-8 -4 8 -4 8 6 V22"/>
+            <path class="ink-stroke" d="M-12 44 H12 M-7 52 H7"/>
+          </g>
+          <text class="lbl" x="78" y="352" text-anchor="middle">idea</text>
+        </g>
+
+        <!-- 2 questions: speech bubble -->
+        <g class="obj o2">
+          <g transform="translate(228 182)">
+            <path class="ink-stroke" style="fill:var(--fill-b)" d="M-50 -34 H50 a14 14 0 0 1 14 14 V18 a14 14 0 0 1 -14 14 H-8 L-28 50 L-24 32 H-50 a14 14 0 0 1 -14 -14 V-20 a14 14 0 0 1 14 -14Z"/>
+            <text class="qmark" x="-22" y="14" text-anchor="middle">?</text>
+            <path class="ink-stroke" d="M2 -10 H38 M2 2 H30 M2 14 H22" stroke-width="2"/>
+          </g>
+          <text class="lbl" x="228" y="132" text-anchor="middle">questions</text>
+        </g>
+
+        <!-- 3 answers: chart card -->
+        <g class="obj o3">
+          <g transform="translate(372 276)">
+            <rect x="-58" y="-46" width="116" height="92" rx="12" class="ink-stroke" style="fill:var(--paper)"/>
+            <path class="ink-stroke" d="M-42 -32 H-6" stroke-width="2"/>
+            <g>
+              <rect class="bar" x="-40" y="4" width="14" height="26" rx="2" style="fill:var(--fill-b)" stroke="currentColor" stroke-width="1.8"/>
+              <rect class="bar" x="-18" y="-14" width="14" height="44" rx="2" style="fill:var(--fill-c)" stroke="currentColor" stroke-width="1.8"/>
+              <rect class="bar" x="4" y="12" width="14" height="18" rx="2" style="fill:var(--fill-a)" stroke="currentColor" stroke-width="1.8"/>
+              <rect class="bar" x="26" y="-24" width="14" height="54" rx="2" style="fill:var(--marker)" stroke="currentColor" stroke-width="1.8"/>
+            </g>
+            <path class="ink-stroke" d="M-46 31 H46" stroke-width="1.8"/>
+          </g>
+          <text class="lbl" x="372" y="346" text-anchor="middle">answers</text>
+        </g>
+
+        <!-- 4 strategy: flag on hill -->
+        <g class="obj o4">
+          <path class="ink-stroke" style="fill:var(--paper-2)" d="M404 174 Q478 108 552 174 Z"/>
+          <path class="ink-stroke" d="M478 142 V60"/>
+          <path class="flag ink-stroke" style="fill:var(--marker)" d="M478 62 L528 76 L478 92 Z"/>
+          <text class="lbl" x="478" y="200" text-anchor="middle">strategy</text>
+        </g>
+      </svg>
+      <span class="float-chip chip-1"><i></i>Brief ready · 14 sources</span>
+      <span class="float-chip chip-2"><i></i>Strategy drafted</span>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Example research questions">
+    <div class="mq-track">
+      <div class="mq-group">
+        <span class="mq-label">What will you research?</span>
+        <span>Why does Gen Z quit gym memberships?</span>
+        <span>What makes nurses leave hospital jobs?</span>
+        <span>How do small shops in Lagos choose a payment app?</span>
+        <span>Would remote workers pay for a quiet café pass?</span>
+        <span>Why do people abandon language apps?</span>
+        <span>How do parents choose a school?</span>
+        <span>What would make you switch banks?</span>
+      </div>
+      <div class="mq-group" aria-hidden="true">
+        <span class="mq-label">What will you research?</span>
+        <span>Why does Gen Z quit gym memberships?</span>
+        <span>What makes nurses leave hospital jobs?</span>
+        <span>How do small shops in Lagos choose a payment app?</span>
+        <span>Would remote workers pay for a quiet café pass?</span>
+        <span>Why do people abandon language apps?</span>
+        <span>How do parents choose a school?</span>
+        <span>What would make you switch banks?</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <span class="eyebrow">The problem</span>
+      <h2 class="h2">Most research goes wrong at the first question.</h2>
+      <p class="lead">Ask a leading question and people tell you what you want to hear. Questly checks every question for bias and rewrites it so you get the truth.</p>
+    </div>
+
+    <div class="bias-grid" data-reveal>
+      <div class="qcard bad">
+        <span class="qcard-tag"><i></i>What most surveys ask</span>
+        <p class="qtext">“Don't you love how <span class="squig">easy our app is<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path class="ink-stroke" pathLength="1" d="M2 7 Q 12 1 22 7 T 42 7 T 62 7 T 82 7 T 102 7 T 122 7 T 142 7 T 162 7 T 182 7 T 198 6"/></svg></span> to use?”</p>
+        <div class="notes"><span class="note">Leading</span><span class="note">Assumes they love it</span><span class="note">Yes/no answer</span></div>
+      </div>
+
+      <svg class="bias-arrow" viewBox="0 0 90 50" aria-hidden="true">
+        <path class="ink-stroke" pathLength="1" d="M4 30 C 24 6, 52 8, 78 24 M66 14 L80 25 L64 32"/>
+      </svg>
+
+      <div class="qcard good">
+        <span class="qcard-tag"><i></i>What Questly suggests</span>
+        <p class="qtext">“Walk me through the last time you used the app. What happened?”</p>
+        <div class="notes"><span class="note">Open</span><span class="note">Neutral</span><span class="note">Tied to a real moment</span></div>
+        <svg class="check" viewBox="0 0 30 30" aria-hidden="true"><path class="ink-stroke" pathLength="1" stroke-width="2.6" d="M15 3 A12 12 0 1 1 14.9 3 M9 15.5 L13.5 20 L21.5 11"/></svg>
+      </div>
+    </div>
+
+    <div class="bias-foot" data-reveal><p><svg aria-hidden="true"><use href="#i-spark"/></svg>The bias check runs on every question Questly drafts and every one you write yourself.</p></div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="sec band" id="how">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">How it works</span>
+      <h2 class="h2">Four steps from idea to strategy.</h2>
+      <p class="lead">Start with one sentence about what you want to know. Questly helps at every step after that.</p>
+    </div>
+
+    <div class="how-grid">
+      <div class="steps" id="steps">
+        <div class="rail"><i id="rail"></i></div>
+
+        <!-- STEP 1 -->
+        <article class="step on" data-step="0">
+          <span class="step-num">Step 1 · Brief</span>
+          <h3>Understand the topic before you ask anything.</h3>
+          <p>Questly reads studies, articles and reports, then writes a one-page brief: what's already known, where the gaps are, and what's worth asking.</p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>Key ideas explained in plain words</li>
+            <li><svg><use href="#i-check"/></svg>Sources you can open and check</li>
+            <li><svg><use href="#i-check"/></svg>Suggested research goals</li>
+          </ul>
+          <div class="step-visual">
+            <div class="mk" data-mk="0">
+              <div class="mk-bar"><span>Gym study</span><span class="sep">/</span><b>Research brief</b><span class="mk-status"><i></i>Ready</span></div>
+              <div class="mk-body">
+                <svg class="mk-icon seq" style="--i:0" viewBox="0 0 40 40" aria-hidden="true"><g class="ink-stroke" stroke-width="2"><path style="fill:var(--fill-a)" d="M10 4 H25 L32 11 V35 a1 1 0 0 1 -1 1 H10 a1 1 0 0 1 -1 -1 V5 a1 1 0 0 1 1 -1Z"/><path d="M25 4 V11 H32 M14 18 H27 M14 24 H27 M14 30 H21"/></g></svg>
+                <h4 class="mk-title seq" style="--i:1">Why does Gen Z quit gym memberships?</h4>
+                <p class="mk-meta seq" style="--i:2">Brief · 14 sources read · 4 min</p>
+                <div class="mk-h seq" style="--i:3">What's already known</div>
+                <ul class="mk-list seq" style="--i:4">
+                  <li>Most people cancel in the first few months of a contract.</li>
+                  <li>Price and contract length come up more often than equipment.</li>
+                  <li>Social media shapes what a "good gym" looks like.</li>
+                </ul>
+                <div class="mk-h seq" style="--i:5">Gaps worth asking about</div>
+                <ul class="mk-list seq" style="--i:6">
+                  <li>The exact moment people decide to stop going</li>
+                  <li>How much feeling watched or judged plays a part</li>
+                </ul>
+                <div class="mk-h seq" style="--i:7">Suggested goals</div>
+                <div class="chips seq" style="--i:8"><span class="chip">Find the quitting moment</span><span class="chip b">Measure the role of cost</span><span class="chip c">Learn what would make them stay</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 2 -->
+        <article class="step" data-step="1">
+          <span class="step-num">Step 2 · Draft</span>
+          <h3>Get questions that feel like a conversation.</h3>
+          <p>Pick your goals and Questly writes the questionnaire. Each question is linked to a goal, checked for bias and given the right format. Share it as a link, or as a chat where AI asks smart follow-ups.</p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>Open, scale and multiple-choice questions, mixed well</li>
+            <li><svg><use href="#i-check"/></svg>Every question linked to a goal</li>
+            <li><svg><use href="#i-check"/></svg>Works as a form or as a chat</li>
+          </ul>
+          <div class="step-visual">
+            <div class="mk" data-mk="1">
+              <div class="mk-bar"><span>Gym study</span><span class="sep">/</span><b>Questionnaire</b><span class="mk-status"><i></i>9 questions</span></div>
+              <div class="mk-body">
+                <div class="qrow seq" style="--i:0"><span class="n">01</span><div><p>Think back to the week you stopped going. What changed?</p><div class="chips"><span class="chip out">Open answer</span><span class="chip">Goal 1</span></div></div></div>
+                <div class="qrow seq" style="--i:1"><span class="n">02</span><div><p>How much did the monthly price affect your decision?</p><div class="chips"><span class="chip out">Scale 1 to 5</span><span class="chip b">Goal 2</span></div></div></div>
+                <div class="qrow seq" style="--i:2"><span class="n">03</span><div><p>Which of these would have kept you going?</p><div class="chips"><span class="chip out">Multiple choice</span><span class="chip c">Goal 3</span></div></div></div>
+                <div class="okline seq" style="--i:3"><svg><use href="#i-check"/></svg>Bias check passed · 1 question reworded to stay neutral</div>
+                <div class="share seq" style="--i:4"><span>questly.ai/s/gym-study</span><span class="toggle"><i></i>Chat mode</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 3 -->
+        <article class="step" data-step="2">
+          <span class="step-num">Step 3 · Listen</span>
+          <h3>Hear what people already say online.</h3>
+          <p>While answers come in, Questly reads public posts about your topic on Reddit, X, YouTube, TikTok, Instagram, news sites and forums. It sorts them by mood and theme and keeps the best quotes.</p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>Public posts only, collected through official channels</li>
+            <li><svg><use href="#i-check"/></svg>Mood, themes and the source of every quote</li>
+            <li><svg><use href="#i-check"/></svg>Pick the platforms and the time range</li>
+          </ul>
+          <div class="step-visual">
+            <div class="mk" data-mk="2">
+              <div class="mk-bar"><span>Gym study</span><span class="sep">/</span><b>Listening</b><span class="mk-status"><i></i>Live</span></div>
+              <div class="mk-body">
+                <div class="chips seq" style="--i:0"><span class="chip out sel">All sources</span><span class="chip out">Reddit</span><span class="chip out">X</span><span class="chip out">YouTube</span><span class="chip out">TikTok</span><span class="chip out">News</span></div>
+                <div class="stats seq" style="--i:1">
+                  <div class="stat"><b>2,184</b><span>posts read</span></div>
+                  <div class="stat"><b>90 days</b><span>time range</span></div>
+                  <div class="stat"><b>7</b><span>sources</span></div>
+                </div>
+                <div class="mk-h seq" style="--i:2">How people feel</div>
+                <div class="senti seq" style="--i:3"><i class="neg" style="width:58%;--i:3"></i><i class="neu" style="width:27%;--i:4"></i><i class="pos" style="width:15%;--i:5"></i></div>
+                <div class="senti-key seq" style="--i:4"><span><i style="background:var(--neg)"></i>Negative 58%</span><span><i style="background:var(--ink-3)"></i>Neutral 27%</span><span><i style="background:var(--pos)"></i>Positive 15%</span></div>
+                <div class="mk-h seq" style="--i:5">Top quotes</div>
+                <div class="post seq" style="--i:6"><p>“Paid for twelve months, went for three. The contract was the trap.”</p><span>Reddit · 1.2k upvotes</span></div>
+                <div class="post seq" style="--i:7"><p>“Everyone there looks like they know what they're doing except me.”</p><span>TikTok · 48k likes</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 4 -->
+        <article class="step" data-step="3">
+          <span class="step-num">Step 4 · Analyse</span>
+          <h3>Turn answers into a strategy you can act on.</h3>
+          <p>Questly groups every answer into themes with numbers and real quotes. It compares them with what people say online, then recommends what to do next.</p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>Themes, counts and quotes, ready in minutes</li>
+            <li><svg><use href="#i-check"/></svg>Your survey and the internet, side by side</li>
+            <li><svg><use href="#i-check"/></svg>Export a report, slides or a doc</li>
+          </ul>
+          <div class="step-visual">
+            <div class="mk" data-mk="3">
+              <div class="mk-bar"><span>Gym study</span><span class="sep">/</span><b>Insights</b><span class="mk-status"><i></i>312 responses</span></div>
+              <div class="mk-body">
+                <div class="mk-h seq" style="--i:0">Why people left</div>
+                <div class="theme-row seq" style="--i:1"><span>Cost and contracts</span><span class="track"><i style="--v:42;--i:1"></i></span><b>42%</b></div>
+                <div class="theme-row seq" style="--i:2"><span>Not enough time</span><span class="track"><i style="--v:31;--i:2"></i></span><b>31%</b></div>
+                <div class="theme-row seq" style="--i:3"><span>Gym anxiety</span><span class="track"><i style="--v:18;--i:3"></i></span><b>18%</b></div>
+                <div class="theme-row seq" style="--i:4"><span>Moved or went home</span><span class="track"><i style="--v:9;--i:4"></i></span><b>9%</b></div>
+                <div class="strategy seq" style="--i:5">
+                  <span class="k">Recommended next move</span>
+                  <p>Offer a plan people can pause any time, plus a free first-week session with a buddy. Together these address the top reasons people leave.</p>
+                  <small>Based on 312 survey answers and 2,184 public posts</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="stage-col" aria-hidden="false">
+        <div class="stage" id="stage">
+          <div class="stage-bg" aria-hidden="true">
+            <svg viewBox="0 0 400 400" preserveAspectRatio="none"><defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="currentColor"/></pattern></defs><rect width="400" height="400" fill="url(#dots)"/></svg>
+          </div>
+          <span class="stage-cap">Example study: why Gen Z quits gym memberships</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="sec" id="listening">
+  <div class="wrap">
+    <div class="listen-grid">
+      <div data-reveal>
+        <svg class="radar" viewBox="0 0 440 440" role="img" aria-label="Questly listens across Reddit, X, YouTube, TikTok, Instagram, news sites and forums at the same time">
+          <circle class="ring" cx="220" cy="220" r="80"/>
+          <circle class="ring" cx="220" cy="220" r="125"/>
+          <circle class="ring" cx="220" cy="220" r="165"/>
+          <circle class="ripple" cx="220" cy="220" r="200"/>
+          <circle class="ripple r2" cx="220" cy="220" r="200"/>
+          <circle class="ripple r3" cx="220" cy="220" r="200"/>
+          <!-- feed lines node -> center -->
+          <g>
+            <line class="feed" x1="220" y1="55" x2="220" y2="220"/>
+            <line class="feed" x1="350" y1="118" x2="220" y2="220"/>
+            <line class="feed" x1="380" y1="260" x2="220" y2="220"/>
+            <line class="feed" x1="287" y1="371" x2="220" y2="220"/>
+            <line class="feed" x1="143" y1="366" x2="220" y2="220"/>
+            <line class="feed" x1="57" y1="249" x2="220" y2="220"/>
+            <line class="feed" x1="97" y1="110" x2="220" y2="220"/>
+          </g>
+          <!-- core -->
+          <circle class="core" cx="220" cy="220" r="50"/>
+          <g transform="translate(220 206)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="-2" cy="-2" r="11"/><path d="M6 6 L15 15"/></g>
+          <text class="topic" x="220" y="244">your topic</text>
+          <!-- nodes -->
+          <g class="node" style="animation-delay:0s"><circle cx="220" cy="55" r="22"/><text class="gtext" x="220" y="55">X</text><text x="220" y="94">X</text></g>
+          <g class="node" style="animation-delay:.55s"><circle cx="350" cy="118" r="22"/><text class="gtext" x="350" y="118">r/</text><text x="350" y="157">Reddit</text></g>
+          <g class="node" style="animation-delay:1.1s"><circle cx="380" cy="260" r="22"/><path class="glyph" d="M375 251 L388 260 L375 269 Z"/><text x="380" y="299">YouTube</text></g>
+          <g class="node" style="animation-delay:1.65s"><circle cx="287" cy="371" r="22"/><path class="glyph" d="M291 360 V378 a4 4 0 1 1 -4 -4 M291 360 c2 4 5 6 8 6"/><text x="287" y="410">TikTok</text></g>
+          <g class="node" style="animation-delay:2.2s"><circle cx="143" cy="366" r="22"/><rect class="glyph" x="133" y="356" width="20" height="20" rx="6"/><circle class="glyph" cx="143" cy="366" r="4.5"/><text x="143" y="405">Instagram</text></g>
+          <g class="node" style="animation-delay:2.75s"><circle cx="57" cy="249" r="22"/><path class="glyph" d="M47 240 H67 V258 H47 Z M51 245 H63 M51 250 H63 M51 254 H58"/><text x="57" y="288">News</text></g>
+          <g class="node" style="animation-delay:3.3s"><circle cx="97" cy="110" r="22"/><path class="glyph" d="M86 102 H103 V113 H94 L89 118 V113 H86 Z M106 107 H109 V118 H106 V121 L102 118 H97"/><text x="97" y="149">Forums</text></g>
+        </svg>
+      </div>
+
+      <div class="listen-side">
+        <div class="sec-head" style="margin-bottom:0" data-reveal>
+          <span class="eyebrow"><i class="pip"></i>The feature nobody else has</span>
+          <h2 class="h2">Your survey hears your respondents. Questly also hears <span class="hl">everyone else.</span></h2>
+          <p class="lead">People say things in public that they never put on a form. Questly reads millions of public posts so your study starts with the full picture.</p>
+        </div>
+        <div class="listen-quotes" style="display:grid;gap:.9rem">
+          <span class="ex-tag" data-reveal>EXAMPLE POSTS · TOPIC: GYM MEMBERSHIPS</span>
+          <div style="display:grid;gap:.9rem">
+            <div class="qbubble" data-reveal style="--d:.05s"><p>“Switched to home workouts. Same results and no commute.”</p><div class="src"><span>YouTube comment</span><span class="mood"><i style="background:var(--pos)"></i>Positive</span></div></div>
+            <div class="qbubble" data-reveal style="--d:.15s"><p>“Cancelling took three emails and a phone call. Never again.”</p><div class="src"><span>X post</span><span class="mood"><i style="background:var(--neg)"></i>Negative</span></div></div>
+            <div class="qbubble" data-reveal style="--d:.25s"><p>“Does anyone else feel watched at the gym or is it just me?”</p><div class="src"><span>Reddit thread</span><span class="mood"><i style="background:var(--ink-3)"></i>Neutral</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vs" data-reveal>
+      <div class="vs-head">
+        <div>
+          <h3>Your survey vs. the internet</h3>
+          <p>Share of mentions for each reason people quit. Example study.</p>
+        </div>
+        <div class="legend"><span><i class="sw-s"></i>Your survey · 312 answers</span><span><i class="sw-o"></i>Online · 2,184 posts</span></div>
+      </div>
+      <div class="vs-rows">
+        <div class="vs-row"><div class="vs-label">Cost and contracts</div><div class="vs-bars"><div class="vb s" style="--v:42"><i></i><b>42%</b></div><div class="vb o" style="--v:51"><i></i><b>51%</b></div></div></div>
+        <div class="vs-row"><div class="vs-label">Not enough time</div><div class="vs-bars"><div class="vb s" style="--v:31"><i></i><b>31%</b></div><div class="vb o" style="--v:18"><i></i><b>18%</b></div></div></div>
+        <div class="vs-row gap"><div class="vs-label"><span>Gym anxiety</span></div><div class="vs-bars"><div class="vb s" style="--v:18"><i></i><b>18%</b></div><div class="vb o" style="--v:24"><i></i><b>24%</b></div></div></div>
+        <div class="vs-row"><div class="vs-label">Moved or went home</div><div class="vs-bars"><div class="vb s" style="--v:9"><i></i><b>9%</b></div><div class="vb o" style="--v:7"><i></i><b>7%</b></div></div></div>
+      </div>
+      <div class="axis"><span></span><div><span>0%</span><span>20%</span><span>40%</span><span>60%</span></div></div>
+      <div class="callout">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><g class="ink-stroke" stroke-width="2"><circle cx="14" cy="12" r="8" style="fill:var(--marker)"/><path d="M11 22h6M12 25h4M14 8v5M14 15.5v.5"/></g></svg>
+        <p><b>Gap found:</b> gym anxiety comes up 6 points more often online than in your survey. People say it to strangers before they say it on a form. Questly adds a gentle follow-up question so you can dig deeper.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHO ================= -->
+<section class="sec band" id="who">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Who it's for</span>
+      <h2 class="h2">For anyone who needs real answers, not guesses.</h2>
+    </div>
+    <div class="who">
+      <article class="who-card" data-reveal style="--d:0s">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g class="ink-stroke"><path style="fill:var(--fill-b)" d="M32 6 C42 14 46 26 42 42 H22 C18 26 22 14 32 6Z"/><circle cx="32" cy="24" r="5" style="fill:var(--paper)"/><path style="fill:var(--fill-c)" d="M22 34 L14 44 L22 44 M42 34 L50 44 L42 44"/><path style="fill:var(--marker)" d="M27 46 C27 52 32 58 32 58 C32 58 37 52 37 46 Z"/></g></svg>
+        <h3>Founders</h3>
+        <p>Check if people want your idea before you spend months building it.</p>
+        <span class="use">"Would freelancers pay for this?"</span>
+      </article>
+      <article class="who-card" data-reveal style="--d:.08s">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g class="ink-stroke"><rect x="8" y="14" width="30" height="30" rx="3" transform="rotate(-6 23 29)" style="fill:var(--fill-a)"/><rect x="26" y="20" width="30" height="30" rx="3" transform="rotate(5 41 35)" style="fill:var(--fill-c)"/><path d="M32 30 H48 M32 37 H46 M32 44 H41"/></g></svg>
+        <h3>UX &amp; product researchers</h3>
+        <p>Run discovery studies in days without a research operations team.</p>
+        <span class="use">"Why do users drop off at checkout?"</span>
+      </article>
+      <article class="who-card" data-reveal style="--d:.16s">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g class="ink-stroke"><path style="fill:var(--fill-b)" d="M32 12 L58 24 L32 36 L6 24 Z"/><path style="fill:var(--paper)" d="M16 29 V42 C16 46 24 50 32 50 C40 50 48 46 48 42 V29 L32 36 Z"/><path d="M58 24 V38"/><circle cx="58" cy="41" r="3" style="fill:var(--marker)"/></g></svg>
+        <h3>Students &amp; academics</h3>
+        <p>Design thesis surveys your supervisor will approve, with sources to cite.</p>
+        <span class="use">"How do students budget for food?"</span>
+      </article>
+      <article class="who-card" data-reveal style="--d:.24s">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g class="ink-stroke"><circle cx="32" cy="32" r="24" style="fill:var(--fill-a)"/><circle cx="32" cy="32" r="15" style="fill:var(--paper)"/><circle cx="32" cy="32" r="6" style="fill:var(--marker)"/><path d="M32 32 L54 10 M48 10 H54 V16"/></g></svg>
+        <h3>Agencies &amp; strategists</h3>
+        <p>Give clients insight from surveys and the open web in one report.</p>
+        <span class="use">"What do Gen Z think of our brand?"</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <span class="eyebrow">Why Questly</span>
+      <h2 class="h2">Form builders collect answers. Questly helps you understand them.</h2>
+    </div>
+    <div class="compare" data-reveal>
+      <div class="cmp-row cmp-head"><div>A typical form builder</div><div>Questly</div></div>
+      <div class="cmp-row"><div><svg><use href="#i-x"/></svg>You research the topic on your own</div><div><svg><use href="#i-check"/></svg>A clear brief on your topic, with sources</div></div>
+      <div class="cmp-row"><div><svg><use href="#i-x"/></svg>You write every question yourself</div><div><svg><use href="#i-check"/></svg>Questions drafted from your goals</div></div>
+      <div class="cmp-row"><div><svg><use href="#i-x"/></svg>Spotting bias is up to you</div><div><svg><use href="#i-check"/></svg>Leading and loaded wording flagged and fixed</div></div>
+      <div class="cmp-row"><div><svg><use href="#i-x"/></svg>Answers land in a spreadsheet</div><div><svg><use href="#i-check"/></svg>Themes, numbers and quotes, ready to read</div></div>
+      <div class="cmp-row"><div><svg><use href="#i-x"/></svg>Only hears the people you asked</div><div><svg><use href="#i-check"/></svg>Also hears what people say online</div></div>
+      <div class="cmp-row"><div><svg><use href="#i-x"/></svg>Stops at the data</div><div><svg><use href="#i-check"/></svg>Ends with a strategy you can act on</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="sec" id="join" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta" data-reveal>
+      <div class="cta-copy">
+        <span class="eyebrow"><i class="pip"></i>Early access</span>
+        <h2>Ask better questions. Reach the answer sooner.</h2>
+        <p class="lead">Join the waitlist to get early access. Share your invite link to move up the list.</p>
+        <div class="join-wrap">
+          <form class="join" id="cta-form" novalidate>
+            <label class="field" for="cta-email">
+              <svg aria-hidden="true"><use href="#i-mail"/></svg>
+              <input id="cta-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="Email address" required>
+            </label>
+            <label class="field role" for="cta-role">
+              <svg aria-hidden="true"><use href="#i-user"/></svg>
+              <select id="cta-role" name="role" aria-label="What best describes you?">
+                <option value="founder">I'm a founder</option>
+                <option value="researcher">I'm a researcher</option>
+                <option value="student">I'm a student</option>
+                <option value="agency">I work at an agency</option>
+                <option value="other">Something else</option>
+              </select>
+            </label>
+            <button class="btn" type="submit">Get early access <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="form-error" hidden></p>
+          </form>
+        </div>
+        <div class="perks">
+          <span><svg><use href="#i-check"/></svg>Founding-member pricing</span>
+          <span><svg><use href="#i-check"/></svg>Shape the roadmap</span>
+          <span><svg><use href="#i-check"/></svg>Leave the list any time</span>
+        </div>
+      </div>
+      <svg class="plane" viewBox="0 0 260 180" aria-hidden="true">
+        <path class="ink-stroke trail" d="M10 160 C60 160 60 100 110 112 S170 120 176 80" stroke-width="2"/>
+        <g class="craft">
+          <g class="ink-stroke" transform="translate(182 70)">
+            <path style="fill:var(--paper)" d="M0 0 L64 -34 L30 28 Z"/>
+            <path style="fill:var(--fill-b)" d="M0 0 L64 -34 L18 12 Z"/>
+            <path d="M18 12 L22 30 L30 28"/>
+          </g>
+        </g>
+        <g class="ink-stroke" stroke-width="1.8"><path class="spark" d="M60 40v12M54 46h12"/><path class="spark" d="M220 140v10M215 145h10"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec band" id="faq">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <span class="eyebrow">Questions</span>
+      <h2 class="h2">Good questions deserve good answers.</h2>
+    </div>
+    <div class="faq" data-reveal>
+      <details open>
+        <summary>When can I start using Questly?<svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="ans">Early access opens in waves in 2027. People who join first, and people who share their invite link, get in first. We'll email you once, when your spot is ready.</p>
+      </details>
+      <details>
+        <summary>How much will it cost?<svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="ans">There will be a free plan for small studies. Paid plans add unlimited studies, full analysis and more social listening. Everyone on the waitlist gets founding-member pricing.</p>
+      </details>
+      <details>
+        <summary>Which platforms does social listening cover?<svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="ans">Reddit, X, YouTube, TikTok, Instagram, news sites, blogs and public forums. We only read public posts, through official APIs and licensed data partners, and every quote shows where it came from.</p>
+      </details>
+      <details>
+        <summary>What happens to my respondents' answers?<svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="ans">They belong to you. We never sell them and never use them to train AI models. You can export or delete your data whenever you like.</p>
+      </details>
+      <details>
+        <summary>Do my respondents need an account?<svg class="pm" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="ans">No. They open a link and answer on any device, either as a simple form or as a short chat.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><svg><use href="#logo"/></svg>Questly</a>
+    <nav aria-label="Footer">
+      <a href="#how">How it works</a>
+      <a href="#listening">Social listening</a>
+      <a href="#who">Who it's for</a>
+      <a href="#join">Join the waitlist</a>
+    </nav>
+    <span>© <span id="yr">2026</span> Questly. The AI research studio.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
+
+  /* Nav border + scroll progress */
+  var nav = document.getElementById('nav'), prog = document.getElementById('progress'), ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      prog.style.setProperty('--p', max > 0 ? (h.scrollTop / max).toFixed(4) : 0);
+      nav.classList.toggle('scrolled', h.scrollTop > 8);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* Scroll reveal: only elements below the first screen start hidden */
+  var hasIO = 'IntersectionObserver' in window;
+  var revealIO = hasIO ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 }) : null;
+  document.querySelectorAll('[data-reveal]').forEach(function (el) {
+    if (!hasIO || reduce || el.getBoundingClientRect().top < window.innerHeight * 0.92) { el.classList.add('in'); return; }
+    el.classList.add('pending'); revealIO.observe(el);
+  });
+
+  /* How it works: sticky stage on desktop, inline mockups on mobile */
+  var mq = window.matchMedia('(min-width: 961px)');
+  var steps = [].slice.call(document.querySelectorAll('.step'));
+  var stage = document.getElementById('stage');
+  var rail = document.getElementById('rail');
+  var mks = steps.map(function (s) { return s.querySelector('.mk'); });
+  var slots = steps.map(function (s) { return s.querySelector('.step-visual'); });
+  var current = 0;
+
+  function replay(el) { el.classList.remove('play'); void el.offsetWidth; if (!reduce) el.classList.add('play'); }
+  function setActive(i, force) {
+    if (i === current && !force) return;
+    current = i;
+    rail.style.setProperty('--rail', ((i + 1) / steps.length * 100) + '%');
+    if (!mq.matches) return;
+    steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    mks.forEach(function (m, k) { m.classList.toggle('on', k === i); if (k === i) replay(m); });
+  }
+  function place() {
+    var desk = mq.matches;
+    mks.forEach(function (m, k) { (desk ? stage : slots[k]).appendChild(m); m.classList.remove('on'); });
+    if (!desk) {
+      steps.forEach(function (s) { s.classList.add('on'); });
+      rail.style.setProperty('--rail', '100%');
+      mks.forEach(function (m) { if (m.getBoundingClientRect().top < window.innerHeight) m.classList.add('play'); else mkIO && mkIO.observe(m); });
+    } else {
+      setActive(current, true);
+    }
+  }
+  var mkIO = hasIO ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting && !mq.matches) { if (!reduce) e.target.classList.add('play'); mkIO.unobserve(e.target); } });
+  }, { threshold: 0.2 }) : null;
+  if (hasIO) {
+    var stepIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) setActive(+e.target.getAttribute('data-step')); });
+    }, { rootMargin: '-48% 0px -48% 0px', threshold: 0 });
+    steps.forEach(function (s) { stepIO.observe(s); });
+  }
+  if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place);
+  place();
+
+  /* Waitlist: saves signups to Supabase through the join_waitlist() function.
+     build.mjs fills these in from environment variables. While they're unfilled,
+     or when the page runs inside a Claude artifact, the form runs in preview mode. */
+  var CONFIG = {
+    supabaseUrl: '__SUPABASE_URL__',
+    supabaseAnonKey: '__SUPABASE_ANON_KEY__',
+    siteUrl: '__SITE_URL__'
+  };
+  function filled(v) { return !!v && v.indexOf('__') !== 0; }
+  var live = filled(CONFIG.supabaseUrl) && filled(CONFIG.supabaseAnonKey) && !window.claude;
+  var siteUrl = (filled(CONFIG.siteUrl) ? CONFIG.siteUrl : (live ? location.origin : 'https://questly.ai')).replace(/\/+$/, '');
+  var referredBy = null;
+  try { referredBy = (new URLSearchParams(location.search).get('ref') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12) || null; } catch (e) {}
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function previewCode() { var c = 'ABCDEF0123456789', s = ''; for (var i = 0; i < 7; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
+  function join(email, role, source) {
+    if (!live) return new Promise(function (res) { setTimeout(function () { res({ preview: true, ref_code: previewCode() }); }, 450); });
+    return fetch(CONFIG.supabaseUrl.replace(/\/+$/, '') + '/rest/v1/rpc/join_waitlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: CONFIG.supabaseAnonKey, Authorization: 'Bearer ' + CONFIG.supabaseAnonKey },
+      body: JSON.stringify({ p_email: email, p_role: role, p_referred_by: referredBy, p_source: source })
+    }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (body) {
+        if (!r.ok) { var err = new Error('request_failed'); err.code = body && body.message; throw err; }
+        var row = Array.isArray(body) ? body[0] : body;
+        if (!row || !row.ref_code) throw new Error('bad_response');
+        return row;
+      });
+    });
+  }
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  function successBox(res) {
+    var link = siteUrl + '/?ref=' + encodeURIComponent(res.ref_code);
+    var box = el('div', 'done'); box.setAttribute('role', 'status');
+    var top = el('div', 'done-top');
+    top.innerHTML = '<svg aria-hidden="true"><use href="#i-check"/></svg>';
+    top.appendChild(document.createTextNode(res.already_joined ? 'You’re already on the list.' : 'You’re on the list.'));
+    box.appendChild(top);
+    var msg = '';
+    if (res.place && res.total) msg = 'You’re #' + fmt(res.place) + ' of ' + fmt(res.total) + '. ';
+    msg += 'Want to get in sooner? Share your invite link. Each friend who joins with it moves you up.';
+    if (res.referrals > 0) msg += ' You’ve brought in ' + fmt(res.referrals) + (res.referrals == 1 ? ' person' : ' people') + ' so far.';
+    box.appendChild(el('p', null, msg));
+    var inv = el('div', 'invite'), code = el('code', null, link.replace(/^https?:\/\//, ''));
+    var btn = el('button', 'btn btn-sm btn-ghost', 'Copy link'); btn.type = 'button';
+    btn.addEventListener('click', function () {
+      function selectIt() { var r = document.createRange(); r.selectNodeContents(code); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); btn.textContent = 'Press Ctrl+C'; }
+      try { navigator.clipboard.writeText(link).then(function () { btn.textContent = 'Copied'; }, selectIt); } catch (e) { selectIt(); }
+    });
+    inv.appendChild(code); inv.appendChild(btn); box.appendChild(inv);
+    if (res.preview) box.appendChild(el('small', null, 'Preview: this copy of the page isn’t connected to the waitlist database, so nothing was saved. The live site saves every signup.'));
+    return box;
+  }
+  function showSuccess(res) {
+    ['hero-form', 'cta-form'].forEach(function (id) { var f = document.getElementById(id); if (f) f.replaceWith(successBox(res)); });
+  }
+
+  ['hero-form', 'cta-form'].forEach(function (id) {
+    var form = document.getElementById(id); if (!form) return;
+    var input = form.querySelector('input[type=email]'), err = form.querySelector('.form-error');
+    var roleSel = form.querySelector('select'), btn = form.querySelector('button[type=submit]'), btnHTML = btn.innerHTML;
+    var busy = false;
+    function fail(text) { err.textContent = text; err.hidden = false; input.focus(); }
+    input.addEventListener('input', function () { err.hidden = true; });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      var v = input.value.trim();
+      if (!EMAIL_RE.test(v)) { fail(v ? 'That email doesn’t look right. Check for a typo, like a missing “.com”.' : 'Enter your email address to join the waitlist.'); return; }
+      busy = true; btn.disabled = true; btn.textContent = 'Joining…'; err.hidden = true;
+      join(v, roleSel ? roleSel.value : null, id === 'hero-form' ? 'hero' : 'cta').then(showSuccess, function (ex) {
+        busy = false; btn.disabled = false; btn.innerHTML = btnHTML;
+        if (ex && ex.code === 'invalid_email') fail('That email doesn’t look right. Check for a typo, like a missing “.com”.');
+        else fail('We couldn’t save your email just now. Check your connection and try again.');
+      });
+    });
+  });
+})();
+</script>
