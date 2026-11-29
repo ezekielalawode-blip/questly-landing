@@ -4,8 +4,16 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Questly: from a vague idea to a clear strategy">
 <meta property="og:description" content="The AI research studio. Questly briefs you on your topic, drafts unbiased questions, analyses the answers and hears what people say online. Join the waitlist.">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Questly: from a vague idea to a clear strategy. Join the waitlist.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="__SITE_URL__/og.png">
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -147,6 +155,10 @@ svg { display: block; }
 .join-note span { display: inline-flex; align-items: center; gap: .35rem; }
 .join-note svg { width: 14px; height: 14px; }
 .form-error { color: var(--neg); font-size: var(--t-small); width: 100%; }
+.consent { font-size: var(--t-micro); color: var(--ink-3); }
+.consent a { color: var(--ink-2); text-underline-offset: 2px; }
+.consent a:hover { color: var(--ink); }
+.trap { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
 .done {
   max-width: 520px; border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem;
@@ -551,6 +563,7 @@ footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
             <svg aria-hidden="true"><use href="#i-mail"/></svg>
             <input id="hero-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="Email address" required>
           </label>
+          <div class="trap" aria-hidden="true"><label for="hero-website">Leave this empty</label><input id="hero-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <button class="btn" type="submit">Join the waitlist <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
           <p class="form-error" hidden></p>
         </form>
@@ -559,6 +572,7 @@ footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
         <span><svg aria-hidden="true"><use href="#i-clock"/></svg>Invites go out in waves in 2027</span>
         <span><svg aria-hidden="true"><use href="#i-lock"/></svg>One email when your spot opens</span>
       </div>
+      <p class="consent">By joining, you agree to our <a href="/privacy">privacy policy</a>. Leave the list any time.</p>
     </div>
 
     <div class="hero-art" aria-hidden="true">
@@ -986,6 +1000,7 @@ footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
                 <option value="other">Something else</option>
               </select>
             </label>
+            <div class="trap" aria-hidden="true"><label for="cta-website">Leave this empty</label><input id="cta-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <button class="btn" type="submit">Get early access <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
             <p class="form-error" hidden></p>
           </form>
@@ -995,6 +1010,7 @@ footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
           <span><svg><use href="#i-check"/></svg>Shape the roadmap</span>
           <span><svg><use href="#i-check"/></svg>Leave the list any time</span>
         </div>
+        <p class="consent">By joining, you agree to our <a href="/privacy">privacy policy</a>.</p>
       </div>
       <svg class="plane" viewBox="0 0 260 180" aria-hidden="true">
         <path class="ink-stroke trail" d="M10 160 C60 160 60 100 110 112 S170 120 176 80" stroke-width="2"/>
@@ -1169,6 +1185,7 @@ footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
     top.innerHTML = '<svg aria-hidden="true"><use href="#i-check"/></svg>';
     top.appendChild(document.createTextNode(res.already_joined ? 'You’re already on the list.' : 'You’re on the list.'));
     box.appendChild(top);
+    if (res.trapped) { box.appendChild(el('p', null, 'Thanks. We’ll be in touch when early access opens.')); return box; }
     var msg = '';
     if (res.place && res.total) msg = 'You’re #' + fmt(res.place) + ' of ' + fmt(res.total) + '. ';
     msg += 'Want to get in sooner? Share your invite link. Each friend who joins with it moves you up.';
@@ -1198,6 +1215,8 @@ footer { border-top: 1px solid var(--line); padding-block: 2.5rem; }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (busy) return;
+      var trap = form.querySelector('input[name=website]');
+      if (trap && trap.value) { showSuccess({ trapped: true }); return; } // bot filled the hidden field: save nothing
       var v = input.value.trim();
       if (!EMAIL_RE.test(v)) { fail(v ? 'That email doesn’t look right. Check for a typo, like a missing “.com”.' : 'Enter your email address to join the waitlist.'); return; }
       busy = true; btn.disabled = true; btn.textContent = 'Joining…'; err.hidden = true;

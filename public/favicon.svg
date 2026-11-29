@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .ink { stroke: #191918; }
+    .dot { fill: #ffe16a; stroke: #191918; }
+    @media (prefers-color-scheme: dark) {
+      .ink { stroke: #ededeb; }
+      .dot { fill: #e8c547; stroke: #ededeb; }
+    }
+  </style>
+  <g fill="none" stroke-width="3" stroke-linecap="round" class="ink">
+    <circle cx="14" cy="14" r="8.5"/>
+    <path d="M20.5 20.5 27 27"/>
+  </g>
+  <circle cx="14" cy="14" r="3.2" stroke-width="1.8" class="dot"/>
+</svg>
